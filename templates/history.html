@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+{% for booking in bookings %}
+    <div>
+        <p>Movie: {{ booking.show.movie.title }}</p>
+        <p>Show Time: {{ booking.show.show_time }}</p>
+        <p>Seats:
+            {% for seat in booking.seats.all %}
+                {{ seat.seat_number }}
+            {% endfor %}
+        </p>
+        <hr>
+    </div>
+{% endfor %}
+
+{% endblock %}

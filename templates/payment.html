@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>💳 Payment</h2>
+
+<p><b>Movie:</b> {{ booking.show.movie.title }}</p>
+<p><b>Show:</b> {{ booking.show.show_time }}</p>
+
+<p><b>Seats:</b>
+{% for seat in booking.seats.all %}
+    {{ seat.seat_number }}
+{% endfor %}
+</p>
+
+<h3>Total Amount: ₹ {{ total }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit">Pay Now</button>
+</form>
+
+{% endblock %}

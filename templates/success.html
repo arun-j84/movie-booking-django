@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="text-align:center; padding:20px;">
+
+    <h2>🎉 Booking Successful!</h2>
+
+    <p><b>Booking ID:</b> {{ booking.booking_id }}</p>
+    <p><b>Movie:</b> {{ booking.show.movie.title }}</p>
+
+    <p><b>Seats:</b>
+    {% for seat in booking.seats.all %}
+        {{ seat.seat_number }}
+    {% endfor %}
+    </p>
+
+    {% if booking.qr_code %}
+        <h3>Your Ticket QR</h3>
+        <img src="{{ booking.qr_code.url }}" width="200">
+    {% endif %}
+
+    <br><br>
+
+    <a href="{% url 'home' %}">
+        <button>Go Home</button>
+    </a>
+
+</div>
+
+{% endblock %}

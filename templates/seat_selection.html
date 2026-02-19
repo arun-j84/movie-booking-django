@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{{ show.movie.title }}</h2>
+<h4>{{ show.show_time }}</h4>
+
+<form method="POST" id="seatForm">
+    {% csrf_token %}
+    <div class="seat-grid">
+        {% for seat in seats %}
+            <label class="seat {% if seat.is_booked %}booked{% endif %}">
+                <input type="checkbox" name="seats" value="{{ seat.id }}"
+                {% if seat.is_booked %}disabled{% endif %}>
+                {{ seat.seat_number }}
+            </label>
+        {% endfor %}
+    </div>
+
+    <p class="total-price">Total Price: ₹<span id="total">0</span></p>
+
+    <button type="submit">Book Now</button>
+</form>
+
+<script>
+const seats = document.querySelectorAll('.seat input');
+const totalEl = document.getElementById('total');
+
+seats.forEach(seat => {
+
+    seat.addEventListener('change', () => {
+
+        let selectedSeats = document.querySelectorAll('.seat input:checked');
+
+        selectedSeats.forEach(s => 
+            s.parentElement.classList.add('selected')
+        );
+
+        seats.forEach(s => {
+            if (!s.checked)
+                s.parentElement.classList.remove('selected');
+        });
+
+        let pricePerSeat = Number("{{ show.price }}");  
+        totalEl.textContent = selectedSeats.length * pricePerSeat;
+
+    });
+
+});
+</script>
+
+
+{% endblock %}

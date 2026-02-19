@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="get" style="margin-bottom:20px;">
+
+    <input type="text"
+           name="q"
+           placeholder="Search movies..."
+           value="{{ query }}"
+           style="padding:8px; width:250px;">
+
+    <button type="submit">Search</button>
+
+</form>
+
+
+<h2 class="mb-4">🎬 Available Movies</h2>
+
+<div class="row">
+    {% for movie in movies %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            {% if movie.poster %}
+                <img src="{{ movie.poster.url }}" class="card-img-top"
+                     style="height:300px; object-fit:cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ movie.title }}</h5>
+                <p class="card-text">{{ movie.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not movies %}
+    <p>No movies found 😢</p>
+{% endif %}
+
+{% endblock %}
+
+

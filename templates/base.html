@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Booking</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav style="display:flex; justify-content:space-between; align-items:center;">
+
+    <h2> MovieZone</h2>
+
+    <div>
+
+        {% if user.is_authenticated %}
+
+            <span>Hi, {{ user.username }}</span>
+
+            <a href="{% url 'logout' %}" style="margin-left:15px;">
+                Logout
+            </a>
+
+            <a href="{% url 'booking_history' %}" style="margin-left:15px;">
+                My Bookings
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'signup' %}" style="margin-left:15px;">
+                Signup
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
+
